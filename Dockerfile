@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1.29
 
 ARG PHP_VERSION=8.5
-ARG ALPINE_VERSION=3.24
+ARG ALPINE_VERSION=3.25
 
 ###############################################################################
 # Stage 1: download and verify the official webtrees release
