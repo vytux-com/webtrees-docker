@@ -1,17 +1,17 @@
 # syntax=docker/dockerfile:1.29
 
 ARG PHP_VERSION=8.5
-ARG ALPINE_VERSION=3.24
+ARG ALPINE_VERSION=3.25
 
 ###############################################################################
 # Stage 1: download and verify the official webtrees release
 ###############################################################################
 FROM alpine:${ALPINE_VERSION} AS source
 
-ARG WEBTREES_VERSION=2.2.6
+ARG WEBTREES_VERSION=2.2.7
 # SHA-256 of webtrees-${WEBTREES_VERSION}.zip. Set to "" to skip verification
 # when building a different version.
-ARG WEBTREES_SHA256=c6b82f0269733b71de1a160a93eb32029e3467674e9bbfe3956d46a8bb04f925
+ARG WEBTREES_SHA256=dad9eb331760def92c8540147f20d91bed97d6d7c6bdd718d1176b8d346ce24f
 
 RUN apk add --no-cache curl unzip
 
@@ -36,7 +36,7 @@ RUN set -eux; \
 ###############################################################################
 FROM php:${PHP_VERSION}-fpm-alpine${ALPINE_VERSION}
 
-ARG WEBTREES_VERSION=2.2.6
+ARG WEBTREES_VERSION=2.2.7
 # Space/comma/newline separated composer packages baked into the image, e.g.
 # "magicsunday/webtrees-fan-chart:^3.0 magicsunday/webtrees-descendants-chart"
 ARG WEBTREES_MODULES=""

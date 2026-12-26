@@ -214,7 +214,7 @@ IMAGE=webtrees-nginx:test bash tests/smoke.sh
 CI builds and smoke-tests every push. Pushes to `main`, plus a weekly scheduled
 rebuild (to pick up Alpine/PHP security fixes), publish a multi-arch
 (amd64/arm64) image to `ghcr.io/vytux-com/webtrees` tagged `latest`, the
-webtrees version (`2.2.6`), its minor line (`2.2`) and `sha-<commit>`. The
+webtrees version (`2.2.7`), its minor line (`2.2`) and `sha-<commit>`. The
 version comes from `ARG WEBTREES_VERSION` in the Dockerfile. To upgrade
 webtrees, bump that and `WEBTREES_SHA256` (Renovate opens the PR; the checksum
 must be updated by hand). The package is private by default and can be made
