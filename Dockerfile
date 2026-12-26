@@ -8,7 +8,7 @@ ARG ALPINE_VERSION=3.24
 ###############################################################################
 FROM alpine:${ALPINE_VERSION} AS source
 
-ARG WEBTREES_VERSION=2.2.6
+ARG WEBTREES_VERSION=2.2.7
 # SHA-256 of webtrees-${WEBTREES_VERSION}.zip. Set to "" to skip verification
 # when building a different version.
 ARG WEBTREES_SHA256=c6b82f0269733b71de1a160a93eb32029e3467674e9bbfe3956d46a8bb04f925
@@ -36,7 +36,7 @@ RUN set -eux; \
 ###############################################################################
 FROM php:${PHP_VERSION}-fpm-alpine${ALPINE_VERSION}
 
-ARG WEBTREES_VERSION=2.2.6
+ARG WEBTREES_VERSION=2.2.7
 # Space/comma/newline separated composer packages baked into the image, e.g.
 # "magicsunday/webtrees-fan-chart:^3.0 magicsunday/webtrees-descendants-chart"
 ARG WEBTREES_MODULES=""
